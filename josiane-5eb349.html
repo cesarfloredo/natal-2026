@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Feliz Natal, Josiane · Dr. César Loredo</title>
+  <meta property="og:title" content="Feliz Natal, Josiane" />
+  <meta property="og:description" content="Um cartão preparado com carinho pelo Dr. César Fernandes Loredo · Clínica Digesto" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg-base: #F6F3EC;
+      --bg-elevated: #FFFFFF;
+      --bg-subtle: #F7F4ED;
+      --text-primary: #1F2421;
+      --text-secondary: #525B55;
+      --text-tertiary: #7A847D;
+      --border-default: rgba(31, 36, 33, 0.14);
+      --border-strong: rgba(31, 36, 33, 0.28);
+      --ouro: #A67C2E;
+      --ouro-claro: #D4A94E;
+      --pinheiro: #2F5D45;
+      --pinheiro-fundo: #E7F0EA;
+      --papel-capa: #FBF7EE;
+      --borda-ouro: rgba(166, 124, 46, 0.35);
+      --sombra: 0 10px 34px rgba(80, 60, 20, 0.10);
+      --btn-text: #FFFFFF;
+      --aba-opacity: 0.08;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-base: #121915;
+        --bg-elevated: #19221D;
+        --bg-subtle: #202B25;
+        --text-primary: #F2F4F1;
+        --text-secondary: #BAC4BD;
+        --text-tertiary: #8B968F;
+        --border-default: rgba(242, 244, 241, 0.14);
+        --border-strong: rgba(242, 244, 241, 0.28);
+        --ouro: #E6C27A;
+        --ouro-claro: #F6E3B0;
+        --pinheiro: #8FBF9F;
+        --pinheiro-fundo: #1E3328;
+        --papel-capa: #1B2620;
+        --borda-ouro: rgba(230, 194, 122, 0.38);
+        --sombra: 0 10px 40px rgba(0, 0, 0, 0.35);
+        --btn-text: #0F1A14;
+        --aba-opacity: 0.22;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .root {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    #neve-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 20px 14px 44px;
+    }
+
+    @keyframes cnEntrar {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @keyframes cnRevelar {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cn-anim { animation: none !important; }
+    }
+
+    .capa {
+      animation: cnEntrar 600ms ease both;
+      position: relative;
+      border-radius: 20px;
+      border: 1px solid var(--borda-ouro);
+      background: var(--papel-capa);
+      padding: 34px 22px 30px;
+      text-align: center;
+      overflow: hidden;
+      box-shadow: var(--sombra);
+    }
+
+    .capa-aba {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 120px;
+      pointer-events: none;
+    }
+
+    .capa-inner {
+      position: relative;
+      padding-top: 56px;
+    }
+
+    .center-flex {
+      display: flex;
+      justify-content: center;
+    }
+
+    .kicker {
+      margin-top: 14px;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+
+    .titulo-capa {
+      font-family: var(--font-serif);
+      font-size: 34px;
+      line-height: 1.15;
+      margin-top: 10px;
+      color: var(--pinheiro);
+    }
+
+    .para-nome {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 26px;
+      margin-top: 14px;
+      color: var(--text-primary);
+    }
+
+    .sub-capa {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+
+    .btn-primario {
+      appearance: none;
+      border: 1px solid var(--ouro);
+      background: var(--pinheiro);
+      color: var(--btn-text);
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.01em;
+      font-family: var(--font-sans);
+    }
+
+    .carta-card {
+      animation: cnEntrar 700ms ease both;
+      border-radius: 20px;
+      border: 1px solid var(--borda-ouro);
+      background: var(--bg-elevated);
+      padding: 28px 20px 26px;
+      box-shadow: var(--sombra);
+    }
+
+    .titulo-carta {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      line-height: 1.2;
+      margin-top: 10px;
+      color: var(--pinheiro);
+    }
+
+    .carta-texto {
+      margin-top: 22px;
+      font-size: 16.5px;
+      line-height: 1.7;
+      color: var(--text-primary);
+    }
+
+    .carta-texto p { margin: 0 0 14px; }
+    .carta-saudacao {
+      font-family: var(--font-serif);
+      font-size: 19px;
+    }
+
+    .trajetoria-box {
+      margin-top: 8px;
+      border-left: 3px solid var(--ouro);
+      background: var(--pinheiro-fundo);
+      border-radius: 4px 14px 14px 4px;
+      padding: 16px 16px 16px 18px;
+    }
+
+    .trajetoria-label {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ouro);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .trajetoria-texto {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 17.5px;
+      line-height: 1.65;
+    }
+
+    .secao { margin-top: 30px; }
+    .secao-2027 { margin-top: 32px; }
+    .secao-titulo {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      color: var(--text-primary);
+    }
+    .secao-sub {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .grid-intencoes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .intencao-btn {
+      appearance: none;
+      text-align: left;
+      border: 1px solid var(--border-default);
+      background: transparent;
+      color: var(--text-primary);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      min-height: 92px;
+      transition: background 200ms ease, border-color 200ms ease;
+    }
+
+    .intencao-btn.revelada {
+      border-color: var(--borda-ouro);
+      background: var(--bg-subtle);
+      cursor: default;
+    }
+
+    .intencao-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .intencao-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid var(--ouro);
+      color: var(--ouro);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      flex: 0 0 auto;
+    }
+
+    .intencao-titulo { font-weight: 600; font-size: 16px; }
+    .intencao-hint { margin: 10px 0 0; font-size: 13px; color: var(--text-tertiary); }
+    .intencao-frase {
+      animation: cnRevelar 450ms ease both;
+      margin: 10px 0 0;
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .pills-2027 {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text-primary);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 15px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-weight: 400;
+    }
+
+    .pill-btn.selecionada {
+      border-color: var(--ouro);
+      background: var(--pinheiro);
+      color: var(--btn-text);
+      font-weight: 600;
+    }
+
+    .escolha-box {
+      animation: cnRevelar 500ms ease both;
+      margin-top: 14px;
+      border: 1px solid var(--borda-ouro);
+      border-radius: 14px;
+      padding: 16px;
+      background: var(--bg-subtle);
+    }
+
+    .escolha-label {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ouro);
+      font-weight: 600;
+    }
+
+    .escolha-msg {
+      margin: 8px 0 0;
+      font-family: var(--font-serif);
+      font-size: 17.5px;
+      line-height: 1.65;
+    }
+
+    .assinatura {
+      margin-top: 34px;
+      text-align: center;
+    }
+
+    .assinatura-texto {
+      margin: 12px 0 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--text-primary);
+    }
+
+    .btn-fechar {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-tertiary);
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-family: var(--font-sans);
+      padding: 6px 8px;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="root">
+    <canvas id="neve-canvas" aria-hidden="true"></canvas>
+    <div class="container">
+      <!-- Capa / envelope -->
+      <div id="capa" class="capa cn-anim">
+        <svg class="capa-aba" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 0 L600 0 L300 170 Z" fill="var(--pinheiro)" style="opacity: var(--aba-opacity)" />
+          <path d="M0 0 L600 0 L300 170 Z" fill="none" stroke="var(--ouro)" stroke-width="1.2" opacity="0.55" />
+        </svg>
+        <div class="capa-inner">
+          <div class="center-flex">
+            <svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true">
+              <circle cx="48" cy="48" r="44" fill="none" stroke="var(--ouro)" stroke-width="1" opacity="0.55" />
+              <circle cx="48" cy="48" r="36" fill="none" stroke="var(--ouro)" stroke-width="0.6" opacity="0.35" stroke-dasharray="2 4" />
+              <path d="M48 8 L48 20" stroke="var(--ouro)" stroke-width="1.2" />
+              <circle cx="48" cy="7" r="2.4" fill="var(--ouro)" />
+              <path d="M48 24 L53.2 40.4 L70.4 40.4 L56.6 50.4 L61.8 66.8 L48 56.8 L34.2 66.8 L39.4 50.4 L25.6 40.4 L42.8 40.4 Z" fill="none" stroke="var(--ouro)" stroke-width="1.4" stroke-linejoin="round" />
+              <path d="M48 72 C40 78, 34 76, 30 72 C36 70, 42 70, 48 72 Z" fill="var(--pinheiro)" opacity="0.55" />
+              <path d="M48 72 C56 78, 62 76, 66 72 C60 70, 54 70, 48 72 Z" fill="var(--pinheiro)" opacity="0.55" />
+              <circle cx="48" cy="72.5" r="2" fill="var(--ouro)" />
+            </svg>
+          </div>
+          <div class="kicker">Programa ComOuSemPic</div>
+          <div class="titulo-capa">Feliz Natal</div>
+          <div class="center-flex" style="margin-top: 22px;">
+            <svg width="140" height="22" viewBox="0 0 140 22" aria-hidden="true">
+              <path d="M8 11 L132 11" stroke="var(--ouro)" stroke-width="0.8" opacity="0.5" />
+              <path d="M70 11 L64 4 M70 11 L64 18 M70 11 L76 4 M70 11 L76 18" stroke="var(--ouro)" stroke-width="1" opacity="0.8" />
+              <circle cx="70" cy="11" r="2.2" fill="var(--ouro)" />
+              <circle cx="8" cy="11" r="1.4" fill="var(--ouro)" opacity="0.7" />
+              <circle cx="132" cy="11" r="1.4" fill="var(--ouro)" opacity="0.7" />
+            </svg>
+          </div>
+          <div class="para-nome">Para Josiane</div>
+          <div class="sub-capa">Um cartão preparado com carinho pelo Dr. César</div>
+          <div style="margin-top: 26px;">
+            <button type="button" id="btn-abrir" class="btn-primario">Abrir cartão</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cartão aberto -->
+      <div id="carta" class="carta-card cn-anim hidden">
+        <div style="text-align: center;">
+          <div class="center-flex">
+            <svg width="140" height="22" viewBox="0 0 140 22" aria-hidden="true">
+              <path d="M8 11 L132 11" stroke="var(--ouro)" stroke-width="0.8" opacity="0.5" />
+              <path d="M70 11 L64 4 M70 11 L64 18 M70 11 L76 4 M70 11 L76 18" stroke="var(--ouro)" stroke-width="1" opacity="0.8" />
+              <circle cx="70" cy="11" r="2.2" fill="var(--ouro)" />
+              <circle cx="8" cy="11" r="1.4" fill="var(--ouro)" opacity="0.7" />
+              <circle cx="132" cy="11" r="1.4" fill="var(--ouro)" opacity="0.7" />
+            </svg>
+          </div>
+          <div class="titulo-carta">Feliz Natal, Josiane</div>
+        </div>
+
+        <div class="carta-texto">
+          <p class="carta-saudacao">Querida Josiane,</p>
+          <p>O Natal é um convite para desacelerar e estar presente. Desejo que esta noite chegue com calma, com afeto ao seu redor e com tempo para apreciar cada momento, cada conversa e cada refeição.</p>
+          <p>Que seja um tempo de leveza, em que o cuidado consigo caminhe junto com a alegria de celebrar, sem cobranças e sem pressa.</p>
+        </div>
+
+        <div class="trajetoria-box">
+          <div class="trajetoria-label">Um toque do seu caminho</div>
+          <p class="trajetoria-texto">Você contou que está seguindo direitinho, mesmo com o calor destes dias, e que tem sido tranquilo. Também tem cuidado da água e da distribuição das refeições ao longo do dia. Essa constância serena é muito bonita de acompanhar.</p>
+        </div>
+
+        <div class="secao">
+          <div class="secao-titulo">Quatro intenções para a Noite de Natal</div>
+          <div class="secao-sub">Toque em cada cartão para revelar a sua intenção.</div>
+          <div id="grid-intencoes" class="grid-intencoes"></div>
+        </div>
+
+        <div class="secao-2027">
+          <div class="secao-titulo">Escolha a sua intenção para 2027</div>
+          <div class="secao-sub">Escolha a palavra que deseja levar com você para o novo ano.</div>
+          <div id="pills-2027" class="pills-2027"></div>
+          <div id="escolha-box" class="escolha-box cn-anim hidden">
+            <div id="escolha-label" class="escolha-label"></div>
+            <p id="escolha-msg" class="escolha-msg"></p>
+          </div>
+        </div>
+
+        <div class="assinatura">
+          <div class="center-flex">
+            <svg width="140" height="22" viewBox="0 0 140 22" aria-hidden="true">
+              <path d="M8 11 L132 11" stroke="var(--ouro)" stroke-width="0.8" opacity="0.5" />
+              <path d="M70 11 L64 4 M70 11 L64 18 M70 11 L76 4 M70 11 L76 18" stroke="var(--ouro)" stroke-width="1" opacity="0.8" />
+              <circle cx="70" cy="11" r="2.2" fill="var(--ouro)" />
+              <circle cx="8" cy="11" r="1.4" fill="var(--ouro)" opacity="0.7" />
+              <circle cx="132" cy="11" r="1.4" fill="var(--ouro)" opacity="0.7" />
+            </svg>
+          </div>
+          <p class="assinatura-texto">
+            Com carinho e admiração pelo seu caminho,<br />
+            Dr. César Fernandes Loredo · Clínica Digesto
+          </p>
+          <div style="margin-top: 20px;">
+            <button type="button" id="btn-fechar" class="btn-fechar">Fechar o envelope e rever a capa</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const INTENCOES_NOITE = [{"titulo": "Presença à mesa", "frase": "Deixe o celular de lado e aprecie a refeição. Esteja por inteiro com quem divide a mesa com você."}, {"titulo": "Escuta do corpo", "frase": "Coma com calma e observe o seu corpo. Comece a reparar quando a fome passa e sobra a vontade de comer."}, {"titulo": "Leveza sem culpa", "frase": "Permita-se celebrar com tranquilidade. Uma noite especial não apaga o caminho que você vem construindo."}, {"titulo": "Gratidão pelo caminho", "frase": "Agradeça cada passo dado até aqui, inclusive os dias mais silenciosos. Todo cuidado consigo merece ser reconhecido."}];
+      const INTENCOES_2027 = [{"palavra": "Constância", "mensagem": "Que 2027 encontre você fiel aos pequenos cuidados de cada dia. A constância não pede perfeição, apenas a gentileza de recomeçar sempre que for preciso."}, {"palavra": "Leveza", "mensagem": "Que 2027 seja um ano de leveza, com menos cobrança e mais paz no jeito de cuidar de si. Cuide-se com carinho, um dia de cada vez."}, {"palavra": "Presença", "mensagem": "Que 2027 seja vivido com presença, à mesa, no próprio corpo e junto das pessoas que fazem parte da sua vida."}, {"palavra": "Autocuidado", "mensagem": "Que 2027 seja um ano de autocuidado gentil, em que você se trate com o mesmo carinho que oferece a quem ama."}, {"palavra": "Saúde com paz", "mensagem": "Que 2027 traga saúde com paz: um cuidado firme, sereno e possível, respeitando o seu tempo e a sua história."}];
+
+      const canvas = document.getElementById("neve-canvas");
+      const ctx = canvas.getContext("2d");
+      const capaEl = document.getElementById("capa");
+      const cartaEl = document.getElementById("carta");
+      const gridEl = document.getElementById("grid-intencoes");
+      const pillsEl = document.getElementById("pills-2027");
+      const escolhaBox = document.getElementById("escolha-box");
+      const escolhaLabel = document.getElementById("escolha-label");
+      const escolhaMsg = document.getElementById("escolha-msg");
+
+      let flocos = [];
+      let faiscas = [];
+      let intensidade = 0.35;
+      const mqDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+      const reduzir = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function cores() {
+        const escuro = mqDark ? mqDark.matches : false;
+        return {
+          escuro,
+          ouro: escuro ? "#E6C27A" : "#A67C2E",
+          ouroClaro: escuro ? "#F6E3B0" : "#D4A94E",
+        };
+      }
+
+      function dispararBrilhos(forca) {
+        const w = canvas.clientWidth || 360;
+        const h = canvas.clientHeight || 640;
+        const n = Math.round(40 * forca);
+        for (let i = 0; i < n; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const vel = 0.6 + Math.random() * 2.4 * forca;
+          const max = 70 + Math.random() * 70;
+          faiscas.push({
+            x: w * (0.5 + (Math.random() - 0.5) * 0.5),
+            y: h * (0.28 + Math.random() * 0.3),
+            vx: Math.cos(ang) * vel,
+            vy: Math.sin(ang) * vel - 0.4,
+            vida: max,
+            max,
+            r: 1 + Math.random() * 2.2,
+          });
+        }
+        intensidade = Math.min(1, intensidade + 0.5 * forca);
+      }
+
+      function ajustar() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        canvas.width = Math.max(1, Math.floor(w * dpr));
+        canvas.height = Math.max(1, Math.floor(h * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (flocos.length === 0) {
+          const total = Math.max(36, Math.min(90, Math.floor((w * h) / 9000)));
+          for (let i = 0; i < total; i++) {
+            flocos.push({
+              x: Math.random() * w,
+              y: Math.random() * h,
+              r: 0.8 + Math.random() * 2,
+              vy: 0.15 + Math.random() * 0.35,
+              fase: Math.random() * Math.PI * 2,
+              tipo: Math.random() < 0.28 ? "brilho" : "neve",
+            });
+          }
+        }
+      }
+
+      ajustar();
+      window.addEventListener("resize", ajustar);
+
+      let t = 0;
+      function desenhar() {
+        t += 0.016;
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        const { escuro, ouro, ouroClaro } = cores();
+        ctx.clearRect(0, 0, w, h);
+        intensidade = Math.max(0.35, intensidade - 0.0025);
+
+        for (const f of flocos) {
+          f.y += f.vy * (reduzir ? 0.3 : 1);
+          f.x += Math.sin(t * 0.6 + f.fase) * 0.25;
+          if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+          if (f.x > w + 4) f.x = -4;
+          if (f.x < -4) f.x = w + 4;
+          if (f.tipo === "neve") {
+            ctx.globalAlpha = (escuro ? 0.55 : 0.5) * (0.6 + 0.4 * intensidade);
+            ctx.fillStyle = escuro ? "#F2F4F1" : "#C9D3CC";
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            const pulso = 0.5 + 0.5 * Math.sin(t * 1.8 + f.fase);
+            ctx.globalAlpha = (0.25 + 0.6 * pulso) * intensidade;
+            ctx.fillStyle = ouroClaro;
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r * (0.8 + 0.5 * pulso), 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        for (let i = faiscas.length - 1; i >= 0; i--) {
+          const s = faiscas[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.vy += 0.012;
+          s.vx *= 0.985;
+          s.vida -= 1;
+          if (s.vida <= 0) { faiscas.splice(i, 1); continue; }
+          const k = s.vida / s.max;
+          ctx.globalAlpha = Math.min(1, k * 1.2);
+          ctx.fillStyle = k > 0.5 ? ouroClaro : ouro;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r * k + 0.3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = Math.min(1, k) * 0.5;
+          ctx.strokeStyle = ouroClaro;
+          ctx.lineWidth = 0.6;
+          const L = 3 * k + 1;
+          ctx.beginPath();
+          ctx.moveTo(s.x - L, s.y);
+          ctx.lineTo(s.x + L, s.y);
+          ctx.moveTo(s.x, s.y - L);
+          ctx.lineTo(s.x, s.y + L);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(desenhar);
+      }
+      requestAnimationFrame(desenhar);
+
+      let reveladas = [false, false, false, false];
+      let escolha2027 = null;
+
+      function renderIntencoes() {
+        gridEl.innerHTML = "";
+        INTENCOES_NOITE.forEach((it, i) => {
+          const rev = reveladas[i];
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "intencao-btn" + (rev ? " revelada" : "");
+          btn.setAttribute("aria-expanded", String(rev));
+          btn.innerHTML =
+            '<div class="intencao-head">' +
+              '<span class="intencao-badge" aria-hidden="true">' + (rev ? "✦" : (i + 1)) + '</span>' +
+              '<span class="intencao-titulo"></span>' +
+            '</div>' +
+            (rev ? '<p class="intencao-frase cn-anim"></p>' : '<div class="intencao-hint">Toque para revelar</div>');
+          btn.querySelector(".intencao-titulo").textContent = it.titulo;
+          if (rev) btn.querySelector(".intencao-frase").textContent = it.frase;
+          btn.addEventListener("click", function () {
+            if (!reveladas[i]) {
+              reveladas[i] = true;
+              renderIntencoes();
+            }
+            dispararBrilhos(0.35);
+          });
+          gridEl.appendChild(btn);
+        });
+      }
+
+      function renderPills() {
+        pillsEl.innerHTML = "";
+        INTENCOES_2027.forEach((it) => {
+          const sel = escolha2027 === it.palavra;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pill-btn" + (sel ? " selecionada" : "");
+          btn.setAttribute("aria-pressed", String(sel));
+          btn.textContent = it.palavra;
+          btn.addEventListener("click", function () {
+            escolha2027 = it.palavra;
+            renderPills();
+            escolhaLabel.textContent = "Sua intenção · " + it.palavra;
+            escolhaMsg.textContent = it.mensagem;
+            escolhaBox.classList.remove("hidden");
+            escolhaBox.style.animation = "none";
+            void escolhaBox.offsetWidth;
+            escolhaBox.style.animation = "";
+            dispararBrilhos(1.2);
+          });
+          pillsEl.appendChild(btn);
+        });
+      }
+
+      document.getElementById("btn-abrir").addEventListener("click", function () {
+        capaEl.classList.add("hidden");
+        cartaEl.classList.remove("hidden");
+        dispararBrilhos(1.4);
+      });
+
+      document.getElementById("btn-fechar").addEventListener("click", function () {
+        reveladas = [false, false, false, false];
+        escolha2027 = null;
+        escolhaBox.classList.add("hidden");
+        renderIntencoes();
+        renderPills();
+        cartaEl.classList.add("hidden");
+        capaEl.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      renderIntencoes();
+      renderPills();
+    })();
+  </script>
+</body>
+</html>
